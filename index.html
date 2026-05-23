@@ -6,673 +6,689 @@
   <title>ヘアサロン ゆうこ | 長崎県長与町の美容室</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ─── RESET & BASE ─────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
     :root {
-      --cream:      #FFFDF9;
-      --soft-cream: #FBF4EF;
-      --rose:       #C9A4A4;
-      --rose-dark:  #B08888;
-      --gold:       #C4986A;
-      --dark:       #3D3535;
-      --gray:       #8B7B7B;
-      --light-gray: #BEB0B0;
-      --border:     #E8D8D0;
+      --black:     #0F0D0C;
+      --dark:      #1A1614;
+      --off-white: #F7F4EF;
+      --cream:     #EDE6D8;
+      --gold:      #C4986A;
+      --rose:      #C9A4A4;
+      --mid:       #6B5E58;
+      --light:     #A89890;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
       color: var(--dark);
-      background: var(--cream);
-      line-height: 1.85;
+      background: var(--off-white);
+      overflow-x: hidden;
     }
 
-    /* ─── HEADER ─── */
+    img { display: block; width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ─── HEADER ───────────────────────────────────── */
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 200;
-      background: rgba(255, 253, 249, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 2rem;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      padding: 0 2.5rem;
+      height: 60px;
+      mix-blend-mode: normal;
     }
 
     .logo {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.2rem;
-      color: var(--dark);
-      text-decoration: none;
-      letter-spacing: 0.1em;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #fff;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 2.2rem;
-      list-style: none;
+    .header-tel {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.75);
     }
 
-    .nav-links a {
-      font-size: 0.82rem;
-      color: var(--gray);
-      text-decoration: none;
-      letter-spacing: 0.1em;
-      transition: color 0.25s;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -3px; left: 0; right: 0;
-      height: 1px;
-      background: var(--rose);
-      transform: scaleX(0);
-      transition: transform 0.25s;
-    }
-
-    .nav-links a:hover { color: var(--rose-dark); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    /* ─── HERO ─── */
+    /* ─── HERO ─────────────────────────────────────── */
     .hero {
-      margin-top: 64px;
-      height: 88vh;
-      min-height: 500px;
       position: relative;
+      height: 100vh;
+      min-height: 600px;
       overflow: hidden;
     }
 
-    .hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 30%;
-      display: block;
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('Image (1).jpg');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
     }
+
+    .hero-bg.loaded { transform: scale(1); }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        160deg,
-        rgba(61,53,53,0.08) 0%,
-        rgba(61,53,53,0.45) 100%
+        180deg,
+        rgba(10,8,7,0.55) 0%,
+        rgba(10,8,7,0.35) 50%,
+        rgba(10,8,7,0.70) 100%
       );
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem;
+    }
+
+    .hero-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-ja {
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-scroll {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: rgba(255,255,255,0.35);
+    }
+
+    /* ─── ARROW BUTTON ─────────────────────────────── */
+    .btn-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1rem 1.8rem;
+      background: var(--dark);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .btn-arrow:hover {
+      background: transparent;
+      border-color: var(--dark);
+      color: var(--dark);
+    }
+
+    .btn-arrow .arrow {
+      width: 28px;
+      height: 28px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-    }
-
-    .hero-text { color: #fff; padding: 1rem; }
-
-    .hero-en {
-      font-size: 0.78rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      opacity: 0.85;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-text h1 {
-      font-family: 'Shippori Mincho', serif;
-      font-size: clamp(2rem, 5vw, 3.6rem);
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      line-height: 1.4;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 2px 12px rgba(61,53,53,0.3);
-    }
-
-    .hero-sub {
       font-size: 0.9rem;
-      letter-spacing: 0.12em;
-      opacity: 0.9;
+      flex-shrink: 0;
+      transition: transform 0.3s;
     }
 
-    .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
+    .btn-arrow:hover .arrow { transform: translateX(4px); }
+
+    /* ─── CONCEPT ──────────────────────────────────── */
+    .concept {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+    }
+
+    .concept-text {
+      background: var(--off-white);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      color: rgba(255,255,255,0.7);
-      font-size: 0.7rem;
+      justify-content: center;
+      padding: 6rem 5rem;
+    }
+
+    .label {
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .concept-heading {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.05em;
+      margin-bottom: 2.5rem;
+    }
+
+    .concept-body {
+      font-size: 0.9rem;
+      line-height: 2.2;
+      color: var(--mid);
+      max-width: 400px;
+      margin-bottom: 3rem;
+    }
+
+    .concept-img {
+      overflow: hidden;
+    }
+
+    .concept-img img {
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.8s ease;
+    }
+
+    .concept-img:hover img { transform: scale(1.03); }
+
+    /* ─── MENU ─────────────────────────────────────── */
+    .menu-section {
+      background: var(--dark);
+      color: #fff;
+      padding: 7rem 3rem;
+    }
+
+    .menu-section .label { color: var(--gold); }
+
+    .menu-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .menu-heading {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 5rem;
+      line-height: 1.1;
+    }
+
+    .menu-heading span {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 0.45em;
       letter-spacing: 0.2em;
-    }
-
-    .scroll-hint::after {
-      content: '';
       display: block;
-      width: 1px;
-      height: 40px;
-      background: rgba(255,255,255,0.5);
-      animation: scrollLine 1.8s ease-in-out infinite;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.5rem;
     }
 
-    @keyframes scrollLine {
-      0%   { transform: scaleY(0); transform-origin: top; }
-      50%  { transform: scaleY(1); transform-origin: top; }
-      51%  { transform: scaleY(1); transform-origin: bottom; }
-      100% { transform: scaleY(0); transform-origin: bottom; }
+    .menu-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 5rem;
     }
 
-    /* ─── SECTION BASE ─── */
-    section { padding: 5.5rem 2rem; }
+    .menu-category { margin-bottom: 3.5rem; }
 
-    .container { max-width: 1000px; margin: 0 auto; }
-
-    .section-label {
+    .menu-cat-title {
       font-size: 0.72rem;
       letter-spacing: 0.35em;
       text-transform: uppercase;
-      color: var(--rose);
-      margin-bottom: 0.6rem;
+      color: var(--gold);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 1rem;
     }
 
-    .section-title {
-      font-family: 'Shippori Mincho', serif;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 400;
-      line-height: 1.5;
-      margin-bottom: 0.8rem;
-    }
-
-    .divider {
-      width: 36px;
-      height: 1px;
-      background: var(--rose);
-      margin-bottom: 2.8rem;
-    }
-
-    /* ─── ABOUT ─── */
-    .about { background: var(--soft-cream); }
-
-    .about-inner {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .about-img {
-      border-radius: 2px;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(61,53,53,0.12);
-    }
-
-    .about-img img {
-      width: 100%;
-      height: 420px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .about-text p {
-      color: var(--gray);
-      font-size: 0.93rem;
-      line-height: 2.1;
-      margin-bottom: 1.2rem;
-    }
-
-    .about-text p:last-child { margin-bottom: 0; }
-
-    /* ─── MENU ─── */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.4rem;
-    }
-
-    .menu-card {
-      background: var(--soft-cream);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1.8rem;
-      transition: box-shadow 0.25s;
-    }
-
-    .menu-card:hover {
-      box-shadow: 0 6px 20px rgba(201,164,164,0.15);
-    }
-
-    .menu-card-title {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1rem;
-      color: var(--rose-dark);
-      letter-spacing: 0.1em;
-      padding-bottom: 0.8rem;
-      margin-bottom: 0.8rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .menu-item {
+    .menu-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 0.48rem 0;
-      border-bottom: 1px dotted var(--border);
-      font-size: 0.87rem;
-      gap: 0.5rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+      gap: 1rem;
     }
 
-    .menu-item:last-child { border-bottom: none; }
+    .menu-row:last-child { border-bottom: none; }
 
-    .item-name { color: var(--dark); flex: 1; }
+    .menu-name { color: rgba(255,255,255,0.85); font-weight: 300; }
 
-    .item-price {
+    .menu-price {
       color: var(--gold);
-      font-weight: 500;
       white-space: nowrap;
+      font-size: 0.85rem;
     }
 
     .menu-note {
-      margin-top: 2rem;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--light-gray);
-      line-height: 1.9;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.08em;
     }
 
-    /* ─── GALLERY ─── */
-    .gallery { background: var(--soft-cream); }
+    /* ─── GALLERY ──────────────────────────────────── */
+    .gallery-section { background: var(--cream); padding: 7rem 3rem; }
+
+    .gallery-inner { max-width: 1100px; margin: 0 auto; }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.8rem;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 0.6rem;
+      margin-top: 3rem;
     }
 
-    .gallery-grid figure {
-      overflow: hidden;
-      border-radius: 2px;
-    }
+    .gallery-grid figure { overflow: hidden; }
+    .gallery-grid figure:first-child { grid-row: 1 / 3; }
 
     .gallery-grid img {
-      width: 100%;
-      height: 220px;
+      height: 100%;
       object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease, opacity 0.3s;
+      transition: transform 0.6s ease, opacity 0.3s;
     }
 
-    .gallery-grid img:hover {
+    .gallery-grid figure:hover img {
       transform: scale(1.04);
-      opacity: 0.92;
+      opacity: 0.9;
     }
 
-    /* ─── ACCESS ─── */
-    .access-inner {
+    /* ─── ACCESS ───────────────────────────────────── */
+    .access-section {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 3.5rem;
-      align-items: start;
+      grid-template-columns: 1fr 1.5fr;
+      min-height: 540px;
     }
 
-    .info-block { margin-bottom: 1.8rem; }
-
-    .info-block h3 {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 0.9rem;
-      letter-spacing: 0.1em;
-      color: var(--rose-dark);
-      margin-bottom: 0.35rem;
+    .access-info {
+      background: var(--dark);
+      color: #fff;
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .info-block p,
-    .info-block address {
-      font-style: normal;
-      color: var(--gray);
+    .access-info .label { color: var(--gold); }
+
+    .access-heading {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    .info-row {
+      margin-bottom: 1.8rem;
+    }
+
+    .info-row dt {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-row dd {
       font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
       line-height: 1.9;
+      font-weight: 300;
     }
 
-    .tel-link {
-      display: inline-block;
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.5rem;
-      color: var(--dark);
-      text-decoration: none;
-      letter-spacing: 0.05em;
-      transition: color 0.2s;
-    }
-
-    .tel-link:hover { color: var(--rose-dark); }
-
-    .hours-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.87rem;
-    }
-
-    .hours-table td {
-      padding: 0.45rem 1rem 0.45rem 0;
-      color: var(--gray);
-      border-bottom: 1px dotted var(--border);
-      vertical-align: top;
-    }
-
-    .hours-table td:first-child {
-      color: var(--dark);
-      white-space: nowrap;
-      width: 90px;
+    .tel-display {
+      font-size: 1.6rem;
+      color: #fff;
+      letter-spacing: 0.06em;
+      font-weight: 400;
     }
 
     .hours-note {
-      font-size: 0.76rem;
-      color: var(--light-gray);
-      margin-top: 0.6rem;
-      line-height: 1.8;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 0.4rem;
+      line-height: 1.7;
     }
 
-    .map-wrap {
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(61,53,53,0.08);
-    }
-
-    .map-wrap iframe {
-      display: block;
+    .access-map iframe {
       width: 100%;
-      height: 380px;
+      height: 100%;
+      min-height: 400px;
       border: none;
+      display: block;
+      filter: grayscale(20%);
     }
 
-    /* ─── FOOTER ─── */
+    /* ─── FOOTER ───────────────────────────────────── */
     footer {
-      background: var(--dark);
-      color: rgba(255,255,255,0.5);
-      text-align: center;
-      padding: 3rem 2rem;
-      font-size: 0.8rem;
+      background: var(--black);
+      color: rgba(255,255,255,0.35);
+      padding: 3.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer-info {
+      font-size: 0.75rem;
       letter-spacing: 0.1em;
+      text-align: right;
       line-height: 2;
     }
 
-    .footer-name {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.9);
-      margin-bottom: 0.6rem;
-      letter-spacing: 0.15em;
-    }
-
-    .footer-border {
-      width: 30px;
-      height: 1px;
-      background: var(--rose);
-      margin: 1rem auto;
-    }
-
-    /* ─── RESPONSIVE ─── */
+    /* ─── RESPONSIVE ───────────────────────────────── */
     @media (max-width: 900px) {
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .concept {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .concept-text { padding: 5rem 2rem; }
+      .concept-img { height: 300px; }
+      .concept-img img { height: 300px; }
+
+      .menu-cols { grid-template-columns: 1fr; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .gallery-grid figure:first-child { grid-row: auto; }
+      .gallery-grid img { height: 220px; }
+
+      .access-section { grid-template-columns: 1fr; }
+      .access-map iframe { min-height: 300px; }
+
+      .hero-content { padding: 0 2rem 4rem; }
+
+      footer { flex-direction: column; align-items: flex-start; }
+      .footer-info { text-align: left; }
     }
 
-    @media (max-width: 768px) {
-      section { padding: 4rem 1.5rem; }
-
-      .about-inner,
-      .access-inner { grid-template-columns: 1fr; gap: 2rem; }
-
-      .about-img img { height: 300px; }
-
-      .nav-links { display: none; }
-
-      .hero-text h1 { font-size: 1.8rem; letter-spacing: 0.1em; }
-
-      .menu-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-grid img { height: 160px; }
+    @media (max-width: 600px) {
+      .concept-heading { font-size: 1.8rem; }
+      .menu-heading { font-size: 2.2rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      header { padding: 0 1.5rem; }
+      .access-info { padding: 4rem 2rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ==================== HEADER ==================== -->
+<!-- ══════════════ HEADER ══════════════ -->
 <header>
-  <nav>
-    <a href="#top" class="logo">ヘアサロン　ゆうこ</a>
-    <ul class="nav-links">
-      <li><a href="#about">サロンについて</a></li>
-      <li><a href="#menu">メニュー</a></li>
-      <li><a href="#gallery">ギャラリー</a></li>
-      <li><a href="#access">アクセス</a></li>
-    </ul>
-  </nav>
+  <a href="#" class="logo">Hair Salon Yuko</a>
+  <a href="tel:0958834250" class="header-tel">095-883-4250</a>
 </header>
 
-<!-- ==================== HERO ==================== -->
-<section class="hero" id="top">
-  <img src="Image (1).jpg" alt="サロン内観">
-  <div class="hero-overlay">
-    <div class="hero-text">
-      <p class="hero-en">Hair Salon &nbsp;·&nbsp; Nagasaki Nagayo</p>
-      <h1>ヘアサロン　ゆうこ</h1>
-      <p class="hero-sub">ようこそ、くつろぎのサロンへ</p>
-    </div>
-  </div>
-  <div class="scroll-hint">scroll</div>
-</section>
-
-<!-- ==================== ABOUT ==================== -->
-<section class="about" id="about">
-  <div class="container">
-    <div class="about-inner">
-      <div class="about-img">
-        <img src="Image (5).jpg" alt="サロン内観 窓辺">
-      </div>
-      <div class="about-text">
-        <p class="section-label">About</p>
-        <h2 class="section-title">あなたの毎日に、<br>小さな特別を。</h2>
-        <div class="divider"></div>
-        <p>
-          長崎県長与町に根ざした、アットホームな美容室です。<br>
-          地域の皆さまに長く愛されるサロンとして、おひとりおひとりのお客様と丁寧に向き合い、心地よい時間をお届けしています。
-        </p>
-        <p>
-          ヘアカットからパーマ・カラーまで、幅広いメニューをご用意しています。お子様連れのお客様もお気軽にどうぞ。はじめての方も、どうかリラックスしてお越しください。
-        </p>
-      </div>
-    </div>
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-en">hair salon<br>ゆうこ</h1>
+    <p class="hero-ja">長崎県　長与町三根郷</p>
+    <div class="hero-scroll">scroll</div>
   </div>
 </section>
 
-<!-- ==================== MENU ==================== -->
-<section id="menu">
-  <div class="container">
-    <p class="section-label">Menu</p>
-    <h2 class="section-title">メニュー・料金表</h2>
-    <div class="divider"></div>
+<!-- ══════════════ CONCEPT ══════════════ -->
+<section class="concept" id="about">
+  <div class="concept-text">
+    <p class="label">concept</p>
+    <h2 class="concept-heading">
+      来るたびに、<br>
+      すこし好きに<br>
+      なれる場所。
+    </h2>
+    <p class="concept-body">
+      長与町に根ざした、アットホームな美容室です。<br>
+      おひとりおひとりと丁寧に向き合い、<br>
+      心地よい時間をお届けしています。<br><br>
+      はじめての方も、お子様連れの方も、<br>
+      どうかリラックスしてお越しください。
+    </p>
+    <a href="#menu" class="btn-arrow">
+      menu <span class="arrow">→</span>
+    </a>
+  </div>
+  <div class="concept-img">
+    <img src="Image (5).jpg" alt="サロン内観">
+  </div>
+</section>
 
-    <div class="menu-grid">
+<!-- ══════════════ MENU ══════════════ -->
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <p class="label">menu</p>
+    <h2 class="menu-heading">
+      <span>price list</span>
+      メニュー
+    </h2>
 
-      <!-- カット -->
-      <div class="menu-card">
-        <p class="menu-card-title">✂&ensp;カット</p>
-        <div class="menu-item">
-          <span class="item-name">カット＆ブロー</span>
-          <span class="item-price">¥2,500</span>
+    <div class="menu-cols">
+
+      <!-- 左列 -->
+      <div>
+        <div class="menu-category">
+          <p class="menu-cat-title">cut</p>
+          <div class="menu-row">
+            <span class="menu-name">カット＆ブロー</span>
+            <span class="menu-price">¥2,500</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">スクールカット</span>
+            <span class="menu-price">¥2,000</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">チャイルドカット</span>
+            <span class="menu-price">¥1,500</span>
+          </div>
         </div>
-        <div class="menu-item">
-          <span class="item-name">スクールカット</span>
-          <span class="item-price">¥2,000</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">チャイルドカット</span>
-          <span class="item-price">¥1,500</span>
+
+        <div class="menu-category">
+          <p class="menu-cat-title">color</p>
+          <div class="menu-row">
+            <span class="menu-name">ヘアーカラー</span>
+            <span class="menu-price">¥5,500〜</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">ヘアーマニキュア</span>
+            <span class="menu-price">¥5,000〜</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">カット＆カラーリング</span>
+            <span class="menu-price">要相談</span>
+          </div>
         </div>
       </div>
 
-      <!-- パーマ -->
-      <div class="menu-card">
-        <p class="menu-card-title">〜&ensp;パーマ</p>
-        <div class="menu-item">
-          <span class="item-name">パーマ</span>
-          <span class="item-price">¥6,000〜</span>
+      <!-- 右列 -->
+      <div>
+        <div class="menu-category">
+          <p class="menu-cat-title">perm</p>
+          <div class="menu-row">
+            <span class="menu-name">パーマ</span>
+            <span class="menu-price">¥6,000〜</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">ポイントパーマ</span>
+            <span class="menu-price">¥5,000〜</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">ストレートパーマ（ショート）</span>
+            <span class="menu-price">¥10,000〜</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">ストレートパーマ（ロング）</span>
+            <span class="menu-price">要相談</span>
+          </div>
         </div>
-        <div class="menu-item">
-          <span class="item-name">ポイントパーマ</span>
-          <span class="item-price">¥5,000〜</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">ストレートパーマ（ショート）</span>
-          <span class="item-price">¥10,000〜</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">ストレートパーマ（ロング）</span>
-          <span class="item-price">要相談</span>
+
+        <div class="menu-category">
+          <p class="menu-cat-title">other</p>
+          <div class="menu-row">
+            <span class="menu-name">シャンプー</span>
+            <span class="menu-price">¥1,000</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">ブロー</span>
+            <span class="menu-price">¥1,500〜</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">セット</span>
+            <span class="menu-price">¥2,000〜</span>
+          </div>
+          <div class="menu-row">
+            <span class="menu-name">トリートメント</span>
+            <span class="menu-price">¥1,400〜</span>
+          </div>
         </div>
       </div>
 
-      <!-- カラー -->
-      <div class="menu-card">
-        <p class="menu-card-title">◎&ensp;カラー</p>
-        <div class="menu-item">
-          <span class="item-name">ヘアーカラー</span>
-          <span class="item-price">¥5,500〜</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">ヘアーマニキュア</span>
-          <span class="item-price">¥5,000〜</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">カット＆カラーリング</span>
-          <span class="item-price">要相談</span>
-        </div>
-      </div>
-
-      <!-- その他 -->
-      <div class="menu-card">
-        <p class="menu-card-title">✦&ensp;その他</p>
-        <div class="menu-item">
-          <span class="item-name">シャンプー</span>
-          <span class="item-price">¥1,000</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">ブロー</span>
-          <span class="item-price">¥1,500〜</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">セット</span>
-          <span class="item-price">¥2,000〜</span>
-        </div>
-        <div class="menu-item">
-          <span class="item-name">トリートメント</span>
-          <span class="item-price">¥1,400〜</span>
-        </div>
-      </div>
-
-    </div><!-- /menu-grid -->
+    </div><!-- /menu-cols -->
 
     <p class="menu-note">
-      ※ 表示価格は税込です。髪の長さ・量により料金が異なる場合がございます。<br>
+      ※ 表示価格は税込です。髪の長さ・量により料金が異なる場合がございます。
       詳しくはお気軽にお電話にてご相談ください。
     </p>
   </div>
 </section>
 
-<!-- ==================== GALLERY ==================== -->
-<section class="gallery" id="gallery">
-  <div class="container">
-    <p class="section-label">Gallery</p>
-    <h2 class="section-title">サロンの雰囲気</h2>
-    <div class="divider"></div>
+<!-- ══════════════ GALLERY ══════════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-inner">
+    <p class="label">gallery</p>
+    <h2 style="font-size: clamp(2rem,4vw,3.2rem); font-weight:700; letter-spacing:0.04em;">
+      サロンの<br>雰囲気
+    </h2>
 
     <div class="gallery-grid">
       <figure><img src="Image (1).jpg" alt="サロン内観"></figure>
       <figure><img src="Image (2).jpg" alt="施術の様子"></figure>
-      <figure><img src="Image (5).jpg" alt="窓辺の風景"></figure>
+      <figure><img src="Image (5).jpg" alt="窓辺"></figure>
       <figure><img src="Image.jpg"     alt="施術の様子"></figure>
     </div>
   </div>
 </section>
 
-<!-- ==================== ACCESS ==================== -->
-<section id="access">
-  <div class="container">
-    <p class="section-label">Access</p>
-    <h2 class="section-title">アクセス・営業情報</h2>
-    <div class="divider"></div>
+<!-- ══════════════ ACCESS ══════════════ -->
+<section class="access-section" id="access">
+  <div class="access-info">
+    <p class="label">access</p>
+    <h2 class="access-heading">
+      アクセス・<br>営業情報
+    </h2>
 
-    <div class="access-inner">
-
-      <div>
-        <div class="info-block">
-          <h3>住所</h3>
-          <address>
-            〒851-2125<br>
-            長崎県西彼杵郡長与町三根郷52-76
-          </address>
-        </div>
-
-        <div class="info-block">
-          <h3>お電話</h3>
-          <a href="tel:0958834250" class="tel-link">095-883-4250</a>
-          <p>ご予約・お問い合わせはお電話にて</p>
-        </div>
-
-        <div class="info-block">
-          <h3>営業時間・定休日</h3>
-          <table class="hours-table">
-            <tr>
-              <td>営業時間</td>
-              <td>9:00 〜 18:00<br><span style="font-size:0.82rem;">（最終受付 17:00）</span></td>
-            </tr>
-            <tr>
-              <td>定休日</td>
-              <td>月曜日・不定休</td>
-            </tr>
-          </table>
+    <dl>
+      <div class="info-row">
+        <dt>address</dt>
+        <dd>
+          〒851-2125<br>
+          長崎県西彼杵郡長与町<br>三根郷52-76
+        </dd>
+      </div>
+      <div class="info-row">
+        <dt>tel</dt>
+        <dd>
+          <a href="tel:0958834250" class="tel-display">095-883-4250</a>
+          <p class="hours-note">ご予約・お問い合わせはお電話にて</p>
+        </dd>
+      </div>
+      <div class="info-row">
+        <dt>hours</dt>
+        <dd>
+          9:00 〜 18:00（最終受付 17:00）<br>
+          定休日：月曜日・不定休
           <p class="hours-note">
-            ※ 営業時間・定休日は変更になる場合があります。<br>
-            ご来店前にお電話でご確認ください。
+            ※ ご来店前にお電話でご確認ください
           </p>
-        </div>
+        </dd>
       </div>
+    </dl>
+  </div>
 
-      <div class="map-wrap">
-        <iframe
-          src="https://maps.google.com/maps?q=%E9%95%B7%E5%B4%8E%E7%9C%8C%E8%A5%BF%E5%BD%BC%E6%9D%B5%E9%83%A1%E9%95%B7%E4%B8%8E%E7%94%BA%E4%B8%89%E6%A0%B9%E9%83%B152-76&output=embed&z=16&hl=ja"
-          allowfullscreen=""
-          loading="lazy"
-          title="サロンの地図">
-        </iframe>
-      </div>
-
-    </div>
+  <div class="access-map">
+    <iframe
+      src="https://maps.google.com/maps?q=%E9%95%B7%E5%B4%8E%E7%9C%8C%E8%A5%BF%E5%BD%BC%E6%9D%B5%E9%83%A1%E9%95%B7%E4%B8%8E%E7%94%BA%E4%B8%89%E6%A0%B9%E9%83%B152-76&output=embed&z=16&hl=ja"
+      allowfullscreen=""
+      loading="lazy"
+      title="ヘアサロン ゆうこ の地図">
+    </iframe>
   </div>
 </section>
 
-<!-- ==================== FOOTER ==================== -->
+<!-- ══════════════ FOOTER ══════════════ -->
 <footer>
-  <p class="footer-name">ヘアサロン　ゆうこ</p>
-  <p>〒851-2125 長崎県西彼杵郡長与町三根郷52-76</p>
-  <p>TEL&ensp;095-883-4250</p>
-  <div class="footer-border"></div>
-  <p>&copy; 2025 ヘアサロン　ゆうこ All rights reserved.</p>
+  <p class="footer-logo">Hair Salon Yuko</p>
+  <div class="footer-info">
+    <p>〒851-2125 長崎県西彼杵郡長与町三根郷52-76</p>
+    <p>TEL 095-883-4250</p>
+    <p style="margin-top:0.5rem;">&copy; 2025 ヘアサロン ゆうこ</p>
+  </div>
 </footer>
+
+<script>
+  // Hero Ken Burns effect
+  window.addEventListener('load', () => {
+    document.getElementById('heroBg').classList.add('loaded');
+  });
+</script>
 
 </body>
 </html>
