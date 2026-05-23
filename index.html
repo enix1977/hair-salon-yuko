@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【サロン名】| 長崎県長与町の美容室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream:      #FFFDF9;
+      --soft-cream: #FBF4EF;
+      --rose:       #C9A4A4;
+      --rose-dark:  #B08888;
+      --gold:       #C4986A;
+      --dark:       #3D3535;
+      --gray:       #8B7B7B;
+      --light-gray: #BEB0B0;
+      --border:     #E8D8D0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--dark);
+      background: var(--cream);
+      line-height: 1.85;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--rose);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--rose-dark); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ─── HERO ─── */
+    .hero {
+      margin-top: 64px;
+      height: 88vh;
+      min-height: 500px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(61,53,53,0.08) 0%,
+        rgba(61,53,53,0.45) 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-text { color: #fff; padding: 1rem; }
+
+    .hero-en {
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-text h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 12px rgba(61,53,53,0.3);
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      opacity: 0.9;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.5);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 5.5rem 2rem; }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.5;
+      margin-bottom: 0.8rem;
+    }
+
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: var(--rose);
+      margin-bottom: 2.8rem;
+    }
+
+    /* ─── ABOUT ─── */
+    .about { background: var(--soft-cream); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img {
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(61,53,53,0.12);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text p {
+      color: var(--gray);
+      font-size: 0.93rem;
+      line-height: 2.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    /* ─── MENU ─── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .menu-card {
+      background: var(--soft-cream);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.8rem;
+      transition: box-shadow 0.25s;
+    }
+
+    .menu-card:hover {
+      box-shadow: 0 6px 20px rgba(201,164,164,0.15);
+    }
+
+    .menu-card-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1rem;
+      color: var(--rose-dark);
+      letter-spacing: 0.1em;
+      padding-bottom: 0.8rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.48rem 0;
+      border-bottom: 1px dotted var(--border);
+      font-size: 0.87rem;
+      gap: 0.5rem;
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .item-name { color: var(--dark); flex: 1; }
+
+    .item-price {
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .menu-note {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--light-gray);
+      line-height: 1.9;
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery { background: var(--soft-cream); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    .gallery-grid figure {
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, opacity 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.04);
+      opacity: 0.92;
+    }
+
+    /* ─── ACCESS ─── */
+    .access-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .info-block { margin-bottom: 1.8rem; }
+
+    .info-block h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      color: var(--rose-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-block p,
+    .info-block address {
+      font-style: normal;
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.9;
+    }
+
+    .tel-link {
+      display: inline-block;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.5rem;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .tel-link:hover { color: var(--rose-dark); }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    .hours-table td {
+      padding: 0.45rem 1rem 0.45rem 0;
+      color: var(--gray);
+      border-bottom: 1px dotted var(--border);
+      vertical-align: top;
+    }
+
+    .hours-table td:first-child {
+      color: var(--dark);
+      white-space: nowrap;
+      width: 90px;
+    }
+
+    .hours-note {
+      font-size: 0.76rem;
+      color: var(--light-gray);
+      margin-top: 0.6rem;
+      line-height: 1.8;
+    }
+
+    .map-wrap {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(61,53,53,0.08);
+    }
+
+    .map-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 380px;
+      border: none;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      line-height: 2;
+    }
+
+    .footer-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.15em;
+    }
+
+    .footer-border {
+      width: 30px;
+      height: 1px;
+      background: var(--rose);
+      margin: 1rem auto;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 4rem 1.5rem; }
+
+      .about-inner,
+      .access-inner { grid-template-columns: 1fr; gap: 2rem; }
+
+      .about-img img { height: 300px; }
+
+      .nav-links { display: none; }
+
+      .hero-text h1 { font-size: 1.8rem; letter-spacing: 0.1em; }
+
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid img { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header>
+  <nav>
+    <a href="#top" class="logo">【サロン名】</a>
+    <ul class="nav-links">
+      <li><a href="#about">サロンについて</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#gallery">ギャラリー</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="top">
+  <img src="Image (1).jpg" alt="サロン内観">
+  <div class="hero-overlay">
+    <div class="hero-text">
+      <p class="hero-en">Hair Salon &nbsp;·&nbsp; Nagasaki Nagayo</p>
+      <h1>【サロン名】</h1>
+      <p class="hero-sub">ようこそ、くつろぎのサロンへ</p>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img">
+        <img src="Image (5).jpg" alt="サロン内観 窓辺">
+      </div>
+      <div class="about-text">
+        <p class="section-label">About</p>
+        <h2 class="section-title">あなたの毎日に、<br>小さな特別を。</h2>
+        <div class="divider"></div>
+        <p>
+          長崎県長与町に根ざした、アットホームな美容室です。<br>
+          地域の皆さまに長く愛されるサロンとして、おひとりおひとりのお客様と丁寧に向き合い、心地よい時間をお届けしています。
+        </p>
+        <p>
+          ヘアカットからパーマ・カラーまで、幅広いメニューをご用意しています。お子様連れのお客様もお気軽にどうぞ。はじめての方も、どうかリラックスしてお越しください。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MENU ==================== -->
+<section id="menu">
+  <div class="container">
+    <p class="section-label">Menu</p>
+    <h2 class="section-title">メニュー・料金表</h2>
+    <div class="divider"></div>
+
+    <div class="menu-grid">
+
+      <!-- カット -->
+      <div class="menu-card">
+        <p class="menu-card-title">✂&ensp;カット</p>
+        <div class="menu-item">
+          <span class="item-name">カット＆ブロー</span>
+          <span class="item-price">¥2,500</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">スクールカット</span>
+          <span class="item-price">¥2,000</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">チャイルドカット</span>
+          <span class="item-price">¥1,500</span>
+        </div>
+      </div>
+
+      <!-- パーマ -->
+      <div class="menu-card">
+        <p class="menu-card-title">〜&ensp;パーマ</p>
+        <div class="menu-item">
+          <span class="item-name">パーマ</span>
+          <span class="item-price">¥6,000〜</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">ポイントパーマ</span>
+          <span class="item-price">¥5,000〜</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">ストレートパーマ（ショート）</span>
+          <span class="item-price">¥10,000〜</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">ストレートパーマ（ロング）</span>
+          <span class="item-price">要相談</span>
+        </div>
+      </div>
+
+      <!-- カラー -->
+      <div class="menu-card">
+        <p class="menu-card-title">◎&ensp;カラー</p>
+        <div class="menu-item">
+          <span class="item-name">ヘアーカラー</span>
+          <span class="item-price">¥5,500〜</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">ヘアーマニキュア</span>
+          <span class="item-price">¥5,000〜</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">カット＆カラーリング</span>
+          <span class="item-price">要相談</span>
+        </div>
+      </div>
+
+      <!-- その他 -->
+      <div class="menu-card">
+        <p class="menu-card-title">✦&ensp;その他</p>
+        <div class="menu-item">
+          <span class="item-name">シャンプー</span>
+          <span class="item-price">¥1,000</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">ブロー</span>
+          <span class="item-price">¥1,500〜</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">セット</span>
+          <span class="item-price">¥2,000〜</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">トリートメント</span>
+          <span class="item-price">¥1,400〜</span>
+        </div>
+      </div>
+
+    </div><!-- /menu-grid -->
+
+    <p class="menu-note">
+      ※ 表示価格は税込です。髪の長さ・量により料金が異なる場合がございます。<br>
+      詳しくはお気軽にお電話にてご相談ください。
+    </p>
+  </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <p class="section-label">Gallery</p>
+    <h2 class="section-title">サロンの雰囲気</h2>
+    <div class="divider"></div>
+
+    <div class="gallery-grid">
+      <figure><img src="Image (1).jpg" alt="サロン内観"></figure>
+      <figure><img src="Image (2).jpg" alt="施術の様子"></figure>
+      <figure><img src="Image (5).jpg" alt="窓辺の風景"></figure>
+      <figure><img src="Image.jpg"     alt="施術の様子"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACCESS ==================== -->
+<section id="access">
+  <div class="container">
+    <p class="section-label">Access</p>
+    <h2 class="section-title">アクセス・営業情報</h2>
+    <div class="divider"></div>
+
+    <div class="access-inner">
+
+      <div>
+        <div class="info-block">
+          <h3>住所</h3>
+          <address>
+            〒851-2125<br>
+            長崎県西彼杵郡長与町三根郷52-76
+          </address>
+        </div>
+
+        <div class="info-block">
+          <h3>お電話</h3>
+          <a href="tel:0958834250" class="tel-link">095-883-4250</a>
+          <p>ご予約・お問い合わせはお電話にて</p>
+        </div>
+
+        <div class="info-block">
+          <h3>営業時間・定休日</h3>
+          <table class="hours-table">
+            <tr>
+              <td>営業時間</td>
+              <td>9:00 〜 18:00<br><span style="font-size:0.82rem;">（最終受付 17:00）</span></td>
+            </tr>
+            <tr>
+              <td>定休日</td>
+              <td>月曜日・不定休</td>
+            </tr>
+          </table>
+          <p class="hours-note">
+            ※ 営業時間・定休日は変更になる場合があります。<br>
+            ご来店前にお電話でご確認ください。
+          </p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe
+          src="https://maps.google.com/maps?q=%E9%95%B7%E5%B4%8E%E7%9C%8C%E8%A5%BF%E5%BD%BC%E6%9D%B5%E9%83%A1%E9%95%B7%E4%B8%8E%E7%94%BA%E4%B8%89%E6%A0%B9%E9%83%B152-76&output=embed&z=16&hl=ja"
+          allowfullscreen=""
+          loading="lazy"
+          title="サロンの地図">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <p class="footer-name">【サロン名】</p>
+  <p>〒851-2125 長崎県西彼杵郡長与町三根郷52-76</p>
+  <p>TEL&ensp;095-883-4250</p>
+  <div class="footer-border"></div>
+  <p>&copy; 2025 【サロン名】 All rights reserved.</p>
+</footer>
+
+</body>
+</html>
