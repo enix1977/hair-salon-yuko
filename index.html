@@ -387,41 +387,64 @@
     }
 
     /* ─── RESPONSIVE ───────────────────────────────── */
+
+    /* タブレット（〜900px） */
     @media (max-width: 900px) {
       .concept {
         grid-template-columns: 1fr;
         min-height: auto;
       }
 
-      .concept-text { padding: 5rem 2rem; }
+      .concept-text { padding: 4rem 2rem; }
       .concept-img { height: 300px; }
-      .concept-img img { height: 300px; }
-
-      .menu-cols { grid-template-columns: 1fr; }
+      .concept-img img { height: 300px; object-fit: cover; }
 
       .gallery-grid {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto;
       }
-
       .gallery-grid figure:first-child { grid-row: auto; }
-      .gallery-grid img { height: 220px; }
+      .gallery-grid img { height: 200px; }
 
       .access-section { grid-template-columns: 1fr; }
       .access-map iframe { min-height: 300px; }
-
-      .hero-content { padding: 0 2rem 4rem; }
 
       footer { flex-direction: column; align-items: flex-start; }
       .footer-info { text-align: left; }
     }
 
+    /* スマートフォン（〜600px） */
     @media (max-width: 600px) {
-      .concept-heading { font-size: 1.8rem; }
-      .menu-heading { font-size: 2.2rem; }
-      .gallery-grid { grid-template-columns: 1fr; }
-      header { padding: 0 1.5rem; }
-      .access-info { padding: 4rem 2rem; }
+      /* ヘッダー */
+      header { padding: 0 1.2rem; }
+      .nav-links { display: none; }         /* PC用ナビを非表示 */
+
+      /* ヒーロー */
+      .hero { margin-top: 60px; }
+
+      /* コンセプト */
+      .concept-heading { font-size: 1.7rem; }
+      .concept-body { font-size: 0.88rem; }
+
+      /* メニュー */
+      .menu-section { padding: 5rem 1.5rem; }
+      .menu-heading { font-size: 2rem; }
+      .menu-cols { grid-template-columns: 1fr; }  /* 2列→1列 */
+      .menu-row { font-size: 0.95rem; padding: 0.8rem 0; }
+      .menu-price { font-size: 0.92rem; }
+
+      /* ギャラリー */
+      .gallery-section { padding: 4rem 1.2rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+      .gallery-grid img { height: 150px; }
+
+      /* アクセス */
+      .access-info { padding: 3.5rem 1.5rem; }
+      .access-heading { font-size: 1.8rem; }
+      .tel-display { font-size: 1.3rem; }
+
+      /* フッター */
+      footer { padding: 2.5rem 1.5rem; }
     }
   </style>
 </head>
