@@ -66,88 +66,33 @@
       font-size: 1rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: #fff;
+      color: var(--dark);
     }
 
     .header-tel {
       font-size: 0.78rem;
       letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.75);
+      color: var(--mid);
+    }
+
+    header {
+      background: rgba(247, 244, 239, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
     }
 
     /* ─── HERO ─────────────────────────────────────── */
     .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 600px;
-      overflow: hidden;
+      margin-top: 60px;
+      width: 100%;
+      line-height: 0;
     }
 
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('yuuko_hp_assets_individual/店内風景.png');
-      background-size: cover;
-      background-position: center 30%;
-      transform: scale(1.05);
-      transition: transform 8s ease-out;
-    }
-
-    .hero-bg.loaded { transform: scale(1); }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(10,8,7,0.55) 0%,
-        rgba(10,8,7,0.35) 50%,
-        rgba(10,8,7,0.70) 100%
-      );
-    }
-
-    .hero-content {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 0 3rem 5rem;
-    }
-
-    .hero-en {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      font-weight: 300;
-      color: #fff;
-      letter-spacing: 0.06em;
-      line-height: 1.1;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-ja {
-      font-size: 0.85rem;
-      letter-spacing: 0.3em;
-      color: rgba(255,255,255,0.65);
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-scroll {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      color: rgba(255,255,255,0.5);
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-    }
-
-    .hero-scroll::after {
-      content: '';
+    .hero img {
+      width: 100%;
+      height: auto;
       display: block;
-      width: 60px;
-      height: 1px;
-      background: rgba(255,255,255,0.35);
+      filter: contrast(1.06) saturate(1.1) brightness(1.02);
     }
 
     /* ─── ARROW BUTTON ─────────────────────────────── */
@@ -294,9 +239,9 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 0.7rem 0;
+      padding: 0.85rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.06);
-      font-size: 0.9rem;
+      font-size: 1.05rem;
       gap: 1rem;
     }
 
@@ -307,7 +252,7 @@
     .menu-price {
       color: var(--gold);
       white-space: nowrap;
-      font-size: 0.85rem;
+      font-size: 1rem;
     }
 
     .menu-note {
@@ -489,14 +434,8 @@
 </header>
 
 <!-- ══════════════ HERO ══════════════ -->
-<section class="hero">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <h1 class="hero-en">hair salon<br>ゆうこ</h1>
-    <p class="hero-ja">長崎県　長与町三根郷</p>
-    <div class="hero-scroll">scroll</div>
-  </div>
+<section class="hero" id="top">
+  <img src="yuuko_hair_salon_png_assets/salon_collage_style4_yuuko.png" alt="ヘアサロン ゆうこ">
 </section>
 
 <!-- ══════════════ CONCEPT ══════════════ -->
@@ -504,16 +443,15 @@
   <div class="concept-text">
     <p class="label">concept</p>
     <h2 class="concept-heading">
-      来るたびに、<br>
-      すこし好きに<br>
-      なれる場所。
+      来るたびに<br>
+      好きになれる場所。
     </h2>
     <p class="concept-body">
       長与町に根ざした、アットホームな美容室です。<br>
       おひとりおひとりと丁寧に向き合い、<br>
       心地よい時間をお届けしています。<br><br>
       はじめての方も、お子様連れの方も、<br>
-      どうかリラックスしてお越しください。
+      笑顔でお待ちしています。
     </p>
     <a href="#menu" class="btn-arrow">
       menu <span class="arrow">→</span>
@@ -696,12 +634,6 @@
   </div>
 </footer>
 
-<script>
-  // Hero Ken Burns effect
-  window.addEventListener('load', () => {
-    document.getElementById('heroBg').classList.add('loaded');
-  });
-</script>
 
 </body>
 </html>
